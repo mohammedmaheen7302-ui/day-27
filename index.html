@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Business Landing Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            scroll-behavior: smooth;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            animation: fadeIn 1.2s ease-in;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: #e5e7eb;
+        }
+
+        .hero button {
+            padding: 14px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 30px;
+            background: #fff;
+            color: #1e40af;
+            cursor: pointer;
+            transition: 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero button:hover {
+            background: #e0e7ff;
+            transform: translateY(-3px);
+        }
+
+        .section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        footer {
+            background: #111827;
+            color: #d1d5db;
+            text-align: center;
+            padding: 15px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Grow Your Business Faster</h1>
+            <p>
+                We help businesses build strong online presence and increase
+                sales using modern digital solutions.
+            </p>
+            <button id="ctaBtn">Get Started</button>
+        </div>
+    </section>
+
+    <!-- INFO SECTION -->
+    <section class="section" id="info">
+        <h2>Why Choose Us?</h2>
+        <p>✔ Trusted by 100+ clients<br>✔ Affordable solutions<br>✔ Fast support</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © <span id="year"></span> Your Business. All rights reserved.
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Button click interaction
+        document.getElementById("ctaBtn").addEventListener("click", function () {
+            alert("Thank you for your interest! We will contact you soon.");
+            document.getElementById("info").scrollIntoView({ behavior: "smooth" });
+        });
+
+        // Dynamic year in footer
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Button ripple effect
+        const button = document.getElementById("ctaBtn");
+
+        button.addEventListener("click", function (e) {
+            const ripple = document.createElement("span");
+            ripple.style.position = "absolute";
+            ripple.style.background = "rgba(37, 99, 235, 0.3)";
+            ripple.style.borderRadius = "50%";
+            ripple.style.width = ripple.style.height = "100px";
+            ripple.style.left = e.offsetX - 50 + "px";
+            ripple.style.top = e.offsetY - 50 + "px";
+            ripple.style.animation = "ripple 0.6s linear";
+            this.appendChild(ripple);
+
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        // Ripple animation style
+        const style = document.createElement("style");
+        style.innerHTML = `
+            @keyframes ripple {
+                from {
+                    transform: scale(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: scale(3);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>
